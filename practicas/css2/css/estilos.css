@@ -1,0 +1,112 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: rgb(241, 240, 255);
+}
+
+h1 {
+  text-align: center;
+  border-bottom: 5px black solid;
+  background-color: rgb(195, 195, 229);
+}
+
+img {
+  margin-left: 740px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border: 5px black solid;
+}
+
+ul {
+}
+
+li {
+}
+
+p {
+  width: 90%;
+  padding: 10px;
+}
+
+#header {
+}
+
+#content {
+}
+
+#text {
+}
+
+#text p {
+  border: 5px black dashed;
+  margin-bottom: 5px;
+  margin-right: 60px;
+  margin-left: 60px;
+  box-shadow: 5px 5px 10px -5px black;
+  background-color: rgb(195, 195, 229);
+  text-indent: 40px;
+}
+
+#text p:first-child {
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+  background-image: url("../images/fondoParrafo.png");
+  background-color: rgb(212, 212, 212);
+}
+
+#text p:last-child {
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+}
+
+#menu {
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+#menu a {
+  padding: 4px;
+  color: rgb(68, 50, 102);
+  text-decoration: none;
+}
+
+#menu li {
+  display: inline;
+  border-left-width: 5px;
+  border-left-style: solid;
+  border-left-color: red;
+}
+
+#menu li a:hover {
+  color: red;
+}
+
+#footer {
+  border-top: 5px rgb(10, 84, 130) solid;
+  background-color: rgb(68, 50, 102);
+  color: white;
+  text-align: center;
+}
+
+#footer a {
+  color: white;
+  text-decoration: none;
+}
+
+#footer a:hover {
+  color: red;
+}
+#image {
+}
+
+@media all and (max-width: 500px) {
+  #image {
+    border-color: red;
+    width: 90%;
+    text-align: center;
+  }
+}

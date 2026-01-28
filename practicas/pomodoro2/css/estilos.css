@@ -1,0 +1,114 @@
+body {
+  font-family: "Arial", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  transition: background-image 0.5s ease;
+  position: relative;
+}
+
+.container {
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  width: 300px;
+}
+
+.contador {
+  font-size: 5rem;
+  font-weight: bold;
+  margin: 1rem 0;
+  font-family: "Courier New", monospace;
+}
+
+.separador {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.3);
+  margin: 1rem 0;
+  width: 100%;
+}
+
+.botones {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+button {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+#playBtn {
+  background-color: #4caf50;
+  color: white;
+}
+
+#playBtn:hover {
+  background-color: #45a049;
+}
+
+#stopBtn {
+  background-color: #f44336;
+  color: white;
+}
+
+#stopBtn:hover {
+  background-color: #d32f2f;
+}
+
+.cambiarFondo {
+  background-color: #2196f3;
+  color: white;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+}
+
+.cambiarFondo:hover {
+  background-color: #0b7dda;
+}
+
+.formulario {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+input {
+  padding: 0.8rem;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  width: 80px;
+  text-align: center;
+}
+
+label {
+  font-weight: bold;
+}
+
+.contador.finished {
+  font-size: 3.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 10px;
+}

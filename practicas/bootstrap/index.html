@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi Portafolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow">
+        <div class="container">
+            <div class="d-flex w-100 justify-content-between">
+                <div>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                                    data-bs-toggle="dropdown">Menú</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#home">Home</a></li>
+                                    <li><a class="dropdown-item" href="#sobre-mi">Sobre mí</a></li>
+                                    <li><a class="dropdown-item" href="#proyectos">Proyectos</a></li>
+                                    <li><a class="dropdown-item" href="#testimonios">Testimonios</a></li>
+                                    <li><a class="dropdown-item" href="#contacto">Contacto</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <a class="navbar-brand ms-auto" href="#home">Mi Portafolio</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="position-relative overflow-hidden p-3 p-md-5 m-md-3 text-end bg-light">
+        <div class="bg-image w-100 h-100 position-absolute top-0 start-0" style="background-image: url('images/progfondo.jpg'); background-size: cover; background-position: center;"></div>
+        <div class="position-relative text-white shadow-sm me-3">
+            <h1 class="display-5 fw-normal">Bienvenidx a</h1>
+            <h1 class="display-5 fw-normal">mi portafolio</h1>
+            <p class="lead fw-normal">Aquí podrás</p>
+            <p class="lead fw-normal">conocerme un poco mejor.</p>
+        </div>
+    </header>
+
+    <section id="sobre-mi" class="container my-5">
+        <h2 class="text-center mb-4">Sobre mí</h2>
+        <div class="row align-items-center">
+            <div class="col-md-4 text-center">
+                <img src="images/perfil.jpg" alt="Mi Foto" class="img-fluid border border-dark rounded shadow-sm w-100">
+            </div>
+            <div class="col-md-8">
+                <p>Soy un miauestro del código: programo webs que te harán ronronear y uso bases de datos con una agilidad felina.
+                    Con shell script tengo siete vidas solucionando problemas, y con Java mis programas siempre caen de pie.</p>
+                <div class="mb-3">
+                    <a href="https://github.com/Didiu92/helloEclipse" class="btn btn-dark shadow me-2">GitHub</a>
+                    <a href="http://didiulearning.ct.ws" class="btn btn-primary shadow">InfinityFree</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lenguajes" class="container my-5 text-center">
+        <h2>Lenguajes</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card shadow-sm bg-primary text-white">
+                    <div class="card-body">
+                        <h5 class="card-title">HTML5 + CSS</h5>
+                        <span class="material-symbols-outlined">html</span>
+                        <span class="material-symbols-outlined">css</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm bg-primary text-white">
+                    <div class="card-body">
+                        <h5 class="card-title">Shell</h5>
+                        <span class="material-symbols-outlined">terminal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm bg-primary text-white">
+                    <div class="card-body">
+                        <h5 class="card-title">SQL</h5>
+                        <span class="material-symbols-outlined">database</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="proyectos" class="container my-5 text-center">
+    <h2>Proyectos</h2>
+    <div id="carouselProyectos" class="carousel slide w-75 mx-auto">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="images/pro1.png" class="d-block w-100" alt="Proyecto 1">
+            </div>
+            <div class="carousel-item">
+                <img src="images/pro2.png" class="d-block w-100" alt="Proyecto 2">
+            </div>
+            <div class="carousel-item">
+                <img src="images/pro3.png" class="d-block w-100" alt="Proyecto 3">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselProyectos" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselProyectos" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+        </button>
+    </div>
+</section>
+
+    <section id="testimonios" class="container my-5 text-center">
+        <h2>Testimonios</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <img src="images/work.jpg" class="card-img-top" alt="Testimonio 1">
+                    <div class="card-body">
+                        <p>Realizó una página web para mi currículum de manera muy perrofesional.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <img src="images/amiauzon.jpg" class="card-img-top" alt="Testimonio 2">
+                    <div class="card-body">
+                        <p>Tenemos una empresa muy seria y su trabajo se adaptó a nuestras necesidades miau satisfactoriamente.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <img src="images/quetemato.jpg" class="card-img-top" alt="Testimonio 3">
+                    <div class="card-body">
+                        <p>No tuve que amenazarle ni una sola vez y aún así llevo a cabo su trabajo a la purfección.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="contacto" class="container my-5">
+    <h2 class="text-center">Contacto</h2>
+    <form>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Nombre</label>
+                <input type="text" class="form-control" required>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" required>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Mensaje</label>
+                <textarea class="form-control" rows="4" required></textarea>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary shadow">Enviar</button>
+    </form>
+</section>
+
+    <footer class="bg-light text-center py-3">
+        <p>&copy; 2025 Mi Portafolio - Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
+

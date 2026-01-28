@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clima en tu ciudad</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #0056b3;
+      margin-bottom: 3em;
+    }
+
+    #weather {
+      font-size: 1.2em;
+      margin: 20px 0;
+    }
+
+    form {
+      margin-top: 20px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input[type="text"] {
+      padding: 5px;
+      font-size: 1em;
+      margin-right: 10px;
+    }
+
+    button {
+      padding: 5px 10px;
+      font-size: 1em;
+      background-color: #0056b3;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #003d80;
+    }
+  </style>
+</head>
+<body> 
+  <h1 id="titulo">Clima actual</h1>
+  <p id="weather">Cargando...</p>
+
+  
+    <label for="city">Ciudad:</label>
+    <input type="text" id="city" name="city" value="Valencia">
+    <button type="button" id="boton">Actualizar</button>
+  
+
+  <script>
+    // URL de la API con tu clave (sustituye 'TU_API_KEY' por tu clave real)
+    /*  ACABALO  */
+    const apiKey = '36d71402cef12d0657c5722b7d0a18da';
+    /*  FIN ACABALO  */
+    
+    let titulo = document.getElementById('titulo');
+    let boton=document.getElementById('boton'); 
+    boton.addEventListener('click', function() {
+      event.preventDefault(); // Evita que el formulario se envíe
+        /*  ACABALO  */
+        obtenerClima();
+        /*  FIN ACABALO  */
+    });
+
+    // Detectar la tecla Enter en el campo de texto
+    let inputCiudad = document.getElementById('city');
+    inputCiudad.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault(); // Evita que el formulario se envíe
+        /*  ACABALO  */
+        obtenerClima();
+        /*  FIN ACABALO  */
+      }
+    });
+
+    function obtenerClima() {
+      const ciudad = document.getElementById('city').value;
+      //const url = `https://api.openweathermap.org/data/2.5/weather?q=${ciudad},ES&units=metric&appid=${apiKey}`;
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${ciudad}&lang=es&units=metric&appid=${apiKey}`;
+      titulo.innerHTML="Clima actual " +  ciudad;
+      // Usamos fetch para obtener los datos del clima
+      /*  ACABALO  */
+      fetch(url)
+      .then(response => {
+          if (!response.ok) {
+            throw new Error('No se pudo obtener el clima: ' + response.statusText);
+          }
+          return response.json();
+        })
+        .then(data => {
+          const temperatura = data.main.temp;
+          const descripcion = data.weather[0].description;
+          const humedad = data.main.humidity;
+
+          document.getElementById('weather').textContent =
+            `Temperatura: ${temperatura}°C, Descripción: ${descripcion}, Humiaudad: ${humedad}%`;
+        })
+        .catch(error => {
+          console.error('Ha habido un problema:', error);
+          document.getElementById('weather').textContent = `No se pudo obtener el clima.${error.message}`;
+        });
+      /*  FIN ACABALO  */
+    }
+    // Llamamos a la función para obtener el clima al cargar la página
+        /*  ACABALO  */
+        obtenerClima();
+        /*  FIN ACABALO  */
+
+  </script>
+</body>
+</html>

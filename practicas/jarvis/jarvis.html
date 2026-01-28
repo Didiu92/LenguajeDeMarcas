@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jarvis</title>
+  <style>
+    /* Estilos generales */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #2b5876, #4e4376);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ffcc00;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      font-size: 3em;
+    }
+
+    /* Contenedor principal */
+    .container {
+      background-color: #fff;
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    input, textarea, select, button {
+      width: calc(100% - 20px);
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #4caf50;
+    }
+
+    
+    .required::after {
+      content: " *";
+      color: red; 
+      font-weight: bold;
+    }
+
+    #minutos {
+    width: 100%;
+  }
+
+    textarea {
+      resize: none; /* Deshabilitar el redimensionamiento */
+    }
+    button {
+      background-color: #ffcc00;
+      color: black;
+      transition: background-color 0.3s ease-in-out;
+      display: block;
+      margin: 20px auto;
+      background-color: #ffcc00;
+      color: #000;
+      padding: 10px 15px;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: orange;
+    }
+
+    .hidden {
+      display: none; /* Ocultar elementos dinámicamente */
+    }
+
+    #aviso {
+      color: red; /* Color del aviso */
+      font-weight: bold;
+      margin-top: 10px;
+    } 
+    
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+    
+    footer a {
+      color: #4caf50;
+      text-decoration: none;
+    }
+    
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+
+  </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Jarvis</h1>
+        <!-- onsubmit="event.preventDefault(); mostrarNotificacionPersonalizada(); -->
+        <form id="formulario">
+          
+          <label for="titulo">Título:</label>
+          <input type="text" id="titulo" placeholder="Ingresa el título" >
+    
+          <label for="mensaje" >Mensaje:</label>
+          <textarea id="mensaje" placeholder="Ingresa el mensaje" rows="3" required></textarea>
+    
+          <label for="minutos" class="required">Tiempo para la notificación:</label>
+          <!-- Selector de tiempo -->
+            <select id="minutos" onchange="manejarCambioTiempo()" required >
+            <option value="" disabled selected>Selecciona el tiempo</option>
+            <option value="0.1">6 segundos (prueba)</option>
+            <option value="1">1 minuto</option>
+            <option value="5">5 minutos</option>
+            <option value="10">10 minutos</option>
+            <option value="20">20 minutos</option>
+            <option value="30">30 minutos</option>
+            <option value="40">40 minutos</option>
+            <option value="50">50 minutos</option>
+            <option value="60">60 minutos</option>
+            <!-- ACABALO   -->
+            <option value="personalizado">Personalizar...</option>
+            <!-- FIN ACABALO  -->
+    
+            </select>
+
+          <!-- Caja para tiempo personalizado -->
+          <div id="personalizado-container" class="hidden">
+            <label for="tiempo-personalizado">Ingresa el tiempo en minutos:</label>
+            <input type="number" id="tiempo-personalizado" placeholder="Ejemplo: 2.5" step="0.1">
+          </div>
+
+          <button type="submit" id="boton">Programar Notificación</button>
+          <p id="aviso" class="hidden">Recuerda que el sonido de la notificación puede no funcionar en algunos navegadores.</p>
+
+          
+        </form>        
+      </div>
+  <script>
+        // Solicitar permiso para las notificaciones
+        function solicitarPermiso() {
+          if (Notification.permission === "default") {
+            Notification.requestPermission().then(permission => {
+              if (permission === "granted") {
+                console.log("Permiso concedido para enviar notificaciones.");
+              } else {
+                console.log("Permiso denegado.");
+              }
+            });
+          }
+        }
+
+        // Manejar el cambio en el selector de tiempo
+        function manejarCambioTiempo() {
+          const select = document.getElementById("minutos");
+          const personalizadoContainer = document.getElementById("personalizado-container");
+
+        /*  ACABALO  */
+          if (select.value === "personalizado") {
+    personalizadoContainer.classList.remove("hidden");
+  } else {
+    personalizadoContainer.classList.add("hidden");
+  }
+}
+        /*  FIN ACABALO  */
+
+        // Función para mostrar una notificación con sonido después de un retraso
+        function mostrarNotificacionPersonalizada() {
+          const titulo = document.getElementById("titulo").value;
+          const mensaje = document.getElementById("mensaje").value;
+          const aviso = document.getElementById("aviso");
+
+          // Obtener el valor seleccionado del selector
+          const select = document.getElementById("minutos");
+          let minutos;
+
+          if (select.value === "personalizado") {
+            // Si es personalizado, tomar el valor ingresado en la caja
+            /*  ACABALO  */
+            minutos = parseFloat(document.getElementById("tiempo-personalizado").value); 
+            /*  FIN ACABALO  */
+
+          } else {
+            // Si no es personalizado, usar el valor del select
+            minutos = parseFloat(select.value);
+          }
+
+          if (Notification.permission === "granted") {
+            aviso.classList.remove("hidden"); // Mostrar el aviso de sonido
+            aviso.innerHTML = "Aviso programado " + mensaje +" en " + minutos + " minutos.";
+            // Programar la notificación después del tiempo especificado  
+            setTimeout(() => {
+              const opciones = {
+                body: mensaje,
+                icon: "assets/ic_access_alarm_128_28135.ico" // URL del ícono
+              };
+
+              // Crear y mostrar la notificación
+              const notificacion = new Notification(titulo, opciones);
+
+              // Reproducir el sonido
+              /*  ACABALO  */
+              const audio = new Audio("assets/meow.mp3");
+audio.play();
+              /*  FIN ACABALO  */
+
+              // Borrar el texto del aviso
+              /*  ACABALO  */
+aviso.innerHTML = "";
+              /*  FIN ACABALO  */
+
+              
+
+            }, minutos * 60 * 1000); // Convertir minutos a milisegundos
+          } else {
+            alert("No se puede mostrar la notificación. Permiso no concedido.");
+          }
+        }
+
+
+        // init
+
+        // Solicitar permiso automáticamente al cargar la página
+        window.onload = solicitarPermiso;
+
+        const boton = document.getElementById("boton");
+        boton.addEventListener("click", function(event) {
+          event.preventDefault(); // Evitar el envío del formulario
+          /*  ACABALO  */
+            mostrarNotificacionPersonalizada();
+
+        /*  FIN ACABALO  */
+
+        });
+
+  </script>
+</body>
+</html>

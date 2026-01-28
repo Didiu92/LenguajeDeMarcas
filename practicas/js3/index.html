@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  </head>
+
+  <body>
+    <h1 id="titulo">Primitiveitor 3000!</h1>
+    <p id="textNum">Números: </p>
+    <button id="miBoton">Give more Seymour</button>
+
+    <script>
+      document.getElementById("miBoton").addEventListener("click", function () {
+
+        let numeros = [];
+
+        while (numeros.length < 6) {
+          let numero = Math.floor(Math.random() * 49) + 1;
+          if (!numeros.includes(numero)) {
+            numeros.push(numero);
+          }
+        }
+
+        numeros = numeros.sort((a, b) => a - b);
+
+        document.getElementById("textNum").textContent = `Números: ${numeros.join(', ')}`;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <h1 id="titulo">Password 3000!</h1>
+    <p>
+      Longitud:
+      <input type="range" id="miRango" min="8" max="50" value="8" />
+      <span id="valorRango">8</span>
+    </p>
+    <p id="textPassword">Password:</p>
+    <button id="miBoton">Actualizar</button>
+
+    <script>
+      // Definir los elementos que se van a usar
+      let newRango = document.getElementById("miRango");
+      let newTexto = document.getElementById("valorRango");
+      let newPswd = document.getElementById("textPassword");
+      let boton = document.getElementById("miBoton");
+
+      // Definir los caracteres que se van a usar
+      let caracteres = "abcdefghijklmnopqrstuvwxyz";
+      let caracteresMayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      let caracteresNumeros = "0123456789";
+      let caracteresEspeciales = "!@#$%^&*()_+|~`-={}[]:;'<>?,./";
+
+      // Evento al manipular el rango
+      newRango.addEventListener("input", function () {
+        // Actualizar y mostrar longitud del rango
+        newTexto.textContent = `${newRango.value}`;
+      });
+
+      // Evento al clickar el botón
+      boton.addEventListener("click", function () {
+        // Igualar la longitud de la contraseña a la del rango
+        let longitud = newRango.value;
+        // Mostrar contraseña llamando al método
+        newPswd.textContent = "Password: " + generarPassword(longitud);
+      });
+
+      // Devolver un número aleatorio entre min y max
+      function numeroAleatorio(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      // Devolver un carácter aleatorio de una cadena
+      function caracterAleatorio(cadena) {
+        return cadena[Math.floor(Math.random() * cadena.length)];
+      }
+
+      // Generar contraseña
+      function generarPassword(longitud) {
+        // Crear array vacío para la contraseña
+        let password = [];
+
+        // Crear variables con la cantidad que habrá de cada ítem
+        let numNumeros = numeroAleatorio(1, Math.min(2, longitud - 3));
+        let numEspeciales = numeroAleatorio(1,Math.min(2, longitud - numNumeros - 2));
+        let numMayusculas = numeroAleatorio(1,longitud - numNumeros - numEspeciales - 1);
+        let restantes = longitud - numNumeros - numEspeciales - numMayusculas;
+
+        // Rellenar el array con los diferentes tipos de ítems
+        for (let i = 0; i < numNumeros; i++) {
+          password.push(caracterAleatorio(caracteresNumeros));
+        }
+
+        for (let i = 0; i < numEspeciales; i++) {
+          password.push(caracterAleatorio(caracteresEspeciales));
+        }
+
+        for (let i = 0; i < numMayusculas; i++) {
+          password.push(caracterAleatorio(caracteresMayusculas));
+        }
+
+        for (let i = 0; i < restantes; i++) {
+          password.push(caracterAleatorio(caracteres));
+        }
+
+        // Desordenar array
+        password = password.sort(() => Math.random() - 0.5).join("");
+
+        // Devolver el valor de la contraseña generada
+        return password;
+      }
+    </script>
+  </body>
+</html>

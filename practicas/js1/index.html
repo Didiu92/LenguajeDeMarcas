@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js1_Rango</title>
+  </head>
+
+  <body>
+    <h1 id="titulo">Range</h1>
+      <input type="range" id="miRango" min="0" max="100" value="50">
+      <p id="valorRango">Valor del rango: 50</p>
+      <button id="miBoton">Actualizar</button>
+
+<script>
+  let newRango = document.getElementById("miRango");
+  let newTexto = document.getElementById("valorRango");
+  let boton = document.getElementById("miBoton");
+
+  boton.addEventListener("click", function () {
+    newTexto.textContent = `Valor del rango: ${newRango.value}`;
+  });
+</script>
+
+  </body>
+</html>

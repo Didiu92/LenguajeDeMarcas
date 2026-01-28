@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+  <head>
+    <meta charset="UTF-8"/>
+    <title>Simple</title>
+    <link rel="stylesheet" href="css/styles.css"/>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"/>
+    <link rel="shortcut icon" href="images/amiauzon.jpg" type="image/jpg"/>
+  </head>
+
+  <body>
+    <header>
+      <h1>amiauzon</h1>
+      <figure class="encabezado">
+        <img src="images/amiauzon.jpg" alt="amiauzon" class="imagenCaja"/>
+      </figure>
+    </header>
+
+    <form class="formulario" action="#" method="post">
+      <ul>
+        <li>
+          <h2>Informa de un perroblema</h2>
+        </li>
+
+        <li>
+          <label for="name" class="obligatorio">Nombre:</label>
+          <input type="text" name="name" placeholder="Bigotes"/>
+        </li>
+
+        <li>
+          <label for="email" class="obligatorio">E-miaul:</label>
+          <input type="email" name="email" placeholder="bigotes@ejemplo.com"/>
+        </li>
+
+        <li>
+          <label for="date">Fecha de nacimiento:</label>
+          <input type="date" name="nacimiento" value="01/01/2024"/>
+        </li>
+
+        <li>
+          <label for="pedido" class="obligatorio">Número de pedido:</label>
+          <input type="text" id="pedido" name="pedido" placeholder="ABC1234" required pattern="[A-Z]{3}[0-9]{4}" title="3 letras mayúsculas y 4 números"/>
+        </li>
+
+        <li>
+          <label for="experiencia" class="obligatorio">Valore su experiencia:</label>
+          <input type="radio" name="experiencia" value="Mala"/> Mala
+          <figure class="radio-mala">
+            <img src="images/imagenMala.jpg" alt="gato enfadado" class="imagengatos"/>
+          </figure>
+
+          <input type="radio" name="experiencia" value="Mejorable"/> Mejorable
+          <figure class="radio-mejorable">
+            <img src="images/imagenMejorable.jpg" alt="gato triste" class="imagengatos"/>
+          </figure>
+
+          <input type="radio" name="experiencia" value="Buena"/> Buena
+          <figure class="radio-buena">
+            <img src="images/imagenBuena.jpg" alt="gato contento" class="imagengatos"/>
+          </figure>
+
+          <input type="radio" name="experiencia" value="Excelente" checked/> Excelente
+          <figure class="radio-excelente">
+            <img src="images/imagenExcelente.jpg" alt="gato feliz" class="imagengatos"/>
+          </figure>
+        </li>
+
+        <li>
+          <label for="Mensaje" class="obligatorio">¿Qué incoveniente tuvo con su caja?:</label>
+          <textarea name="Mensaje" cols="40" rows="6"></textarea>
+        </li>
+
+        <li>
+          <button class="submit" type="submit">Enviar</button>
+        </li>
+      </ul>
+    </form>
+
+    <footer>
+      Para más información contacte con nuestros siervos humanos en <a href="mailto:info-amiauzon@gmail.com">info-amiauzon@gmail.com</a>
+    </footer>
+  </body>
+</html>
